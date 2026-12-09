@@ -1,95 +1,80 @@
-# Flutter Romantic Bottom Jelly Tab Bar
+# Romantic Project - Flutter Jelly Tab Bar
 
-A Flutter package to create a Romantic Bottom Jelly Tab Bar. It will be useful for your awesome app.
+A bottom tab bar whose background bounces like jelly when the selected tab changes.
 
-This is a present from Romantic Project. More from [Romantic Developer](https://pub.dev/publishers/romanticdeveloper.com/packages)
+## Demo
 
 ![Demo](./demo.gif)
 
-### Example
+## Features
+
+- Jelly-style bounce animation of the bar background and the selected tab.
+- Works with any icon or image widgets as tabs.
+- Optional external `TabController`; otherwise the bar creates and disposes its own.
+- Customizable colors, size, margin, padding, corner radius and animation duration.
+- Pure Dart/Flutter, runs on every platform Flutter supports.
+
+## Platform setup
+
+No platform setup is required.
+
+## Usage samples
+
+Drive the bar with your own `TabController`, for example to switch a `TabBarView`:
 
 ```dart
-import 'package:flutter/material.dart';
-import 'package:flutter_jelly_tab_bar/flutter_jelly_tab_bar.dart';
+class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
+  late final TabController _controller =
+      TabController(length: 3, vsync: this);
 
-void main() => runApp(MyApp());
-
-const kSampleIcons = [
-  Icons.track_changes_outlined,
-  Icons.receipt_long_outlined,
-  Icons.wifi_protected_setup_outlined,
-  Icons.add_to_home_screen_outlined,
-];
-
-class MyApp extends StatefulWidget {
   @override
-  _MyAppState createState() => _MyAppState();
-}
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
-class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Example',
-      theme: ThemeData(
-        primarySwatch: Colors.red,
-      ),
-      home: Scaffold(
-        backgroundColor: Colors.black,
-        body: Stack(
-          alignment: Alignment.bottomCenter,
-          children: [
-            Column(
-              children: [
-                Expanded(
-                  child: Image.asset(
-                    'assets/a.jpeg',
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ],
-            ),
-            JellyTabBar(
-              margin: EdgeInsets.all(16),
-              tabs: kSampleIcons.map((e) => Icon(e)).toList(),
-            ),
-          ],
-        ),
+    return Scaffold(
+      body: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          TabBarView(
+            controller: _controller,
+            children: const [Text('One'), Text('Two'), Text('Three')],
+          ),
+          JellyTabBar(
+            controller: _controller,
+            margin: const EdgeInsets.all(16),
+            tabs: const [Icon(Icons.home), Icon(Icons.search), Icon(Icons.person)],
+          ),
+        ],
       ),
     );
   }
 }
 ```
 
-### Development environment
+A controller you pass in is never disposed by the bar. Without one, the bar owns a controller with one tab per item of `tabs`.
 
-```
-[✓] Flutter (Channel stable, 2.10.1, on macOS 12.3.1 21E258 darwin-x64, locale en-VN)
-    • Flutter version 2.10.1 at ~/fvm/versions/stable
-    • Upstream repository https://github.com/flutter/flutter.git
-    • Framework revision db747aa133 (2 months ago), 2022-02-09 13:57:35 -0600
-    • Engine revision ab46186b24
-    • Dart version 2.16.1
-    • DevTools version 2.9.2
+## Customization
 
-[✓] Android toolchain - develop for Android devices (Android SDK version 30.0.3)
-    • Android SDK at ~/Library/Android/sdk
-    • Platform android-31, build-tools 30.0.3
-    • ANDROID_HOME = ~/Library/Android/sdk
-    • ANDROID_SDK_ROOT = ~/Library/Android/sdk
-    • Java binary at: /Applications/Android Studio 2020.3.app/Contents/jre/Contents/Home/bin/java
-    • Java version OpenJDK Runtime Environment (build 11.0.10+0-b96-7281165)
-    • All Android licenses accepted.
+### JellyTabBar
 
-[✓] Xcode - develop for iOS and macOS (Xcode 13.3.1)
-    • Xcode at /Applications/Xcode.app/Contents/Developer
-    • CocoaPods version 1.11.2
-    
-[✓] Android Studio (version 2020.3)
-    • Android Studio at /Applications/Android Studio 2020.3.app/Contents
-    • Flutter plugin can be installed from:
-      🔨 https://plugins.jetbrains.com/plugin/9212-flutter
-    • Dart plugin can be installed from:
-      🔨 https://plugins.jetbrains.com/plugin/6351-dart
-    • Java version OpenJDK Runtime Environment (build 11.0.10+0-b96-7281165)
-```
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tabs` | `List<Widget>` | required | Icon or image widgets, one per tab. They should not handle taps. |
+| `duration` | `Duration` | `1600 ms` | Duration of the jelly animation. |
+| `backgroundColor` | `Color` | `0xff070606` | Background color of the bar. |
+| `activeColor` | `Color` | `0xff83181D` | Background color of the selected tab. |
+| `iconColor` | `Color` | `Colors.white` | Color of the tab icons. |
+| `height` | `double` | `72.0` | Height of the bar. |
+| `margin` | `EdgeInsets` | `EdgeInsets.zero` | Margin around the bar. |
+| `padding` | `EdgeInsets` | `EdgeInsets.all(12)` | Padding of the bar background. |
+| `borderRadius` | `double` | `36` | Corner radius of the bar background. |
+| `tabItemPadding` | `EdgeInsets` | `EdgeInsets.all(8)` | Padding of the icon inside each tab. |
+| `controller` | `TabController?` | `null` | Selection and animation state. Created internally when null. |
+
+## Development environment
+
+Developed and tested with Flutter 3.50.1 (Dart 3.14.0). Requires Flutter `>=3.47.0` and Dart `^3.13.0`; UI imports use `package:material_ui/material_ui.dart`.

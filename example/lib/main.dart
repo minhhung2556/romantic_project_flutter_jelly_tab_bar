@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_jelly_tab_bar/flutter_jelly_tab_bar.dart';
+import 'package:material_ui/material_ui.dart';
 
-void main() => runApp(MyApp());
+void main() => runApp(const MyApp());
 
 const kSampleIcons = [
   Icons.track_changes_outlined,
@@ -10,19 +10,14 @@ const kSampleIcons = [
   Icons.add_to_home_screen_outlined,
 ];
 
-class MyApp extends StatefulWidget {
-  @override
-  _MyAppState createState() => _MyAppState();
-}
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
-class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Example',
-      theme: ThemeData(
-        primarySwatch: Colors.red,
-      ),
+      theme: ThemeData(colorSchemeSeed: Colors.red),
       home: Scaffold(
         backgroundColor: Colors.black,
         body: Stack(
@@ -31,15 +26,12 @@ class _MyAppState extends State<MyApp> {
             Column(
               children: [
                 Expanded(
-                  child: Image.asset(
-                    'assets/a.jpeg',
-                    fit: BoxFit.cover,
-                  ),
+                  child: Image.asset('assets/a.jpeg', fit: BoxFit.cover),
                 ),
               ],
             ),
             JellyTabBar(
-              margin: EdgeInsets.all(16),
+              margin: const EdgeInsets.all(16),
               tabs: kSampleIcons.map((e) => Icon(e)).toList(),
             ),
           ],
